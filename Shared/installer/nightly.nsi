@@ -288,20 +288,20 @@ Function .onInit
     ; Try to find previously saved MTA:SA install path
     ReadRegStr $Install_Dir HKLM "SOFTWARE\Allow Multiplayer All\${0.0}" "Last Install Location"
     ${If} $Install_Dir == ""
-        ReadRegStr $Install_Dir HKLM "SOFTWARE\Multi Theft Auto: San Andreas ${0.0}" "Last Install Location"
+        ReadRegStr $Install_Dir HKLM "SOFTWARE\Allow Multiplayer All\${0.0}" "Last Install Location"
     ${EndIf}
     ${If} $Install_Dir != ""
         Call NoteMTAWasPresent
     ${EndIf}
 
     ${If} $Install_Dir == ""
-        strcpy $Install_Dir "$PROGRAMFILES\Allow Multiplayer ${0.0}"
+        strcpy $Install_Dir "$PROGRAMFILES\Allow Multiplayer"
     ${EndIf}
     strcpy $INSTDIR $Install_Dir
     ${LogText} "Using install directory:'$INSTDIR'"
 
     ; Setup for install dir dialog
-    strcpy $DEFAULT_INSTDIR "$PROGRAMFILES\Allow Multiplayer ${0.0}"
+    strcpy $DEFAULT_INSTDIR "$PROGRAMFILES\Allow Multiplayer"
     strcpy $LAST_INSTDIR $Install_Dir
     strcpy $CUSTOM_INSTDIR $DEFAULT_INSTDIR
     ${If} $DEFAULT_INSTDIR == $LAST_INSTDIR
@@ -1164,8 +1164,8 @@ Section Uninstall
 
         DeleteRegKey ${PRODUCT_UNINST_ROOT_KEY} "${PRODUCT_UNINST_KEY}"
         DeleteRegKey HKLM "${PRODUCT_DIR_REGKEY}"
-        DeleteRegKey HKLM "SOFTWARE\Multi Theft Auto: San Andreas ${0.0}"
-        DeleteRegKey HKCU "SOFTWARE\Multi Theft Auto: San Andreas ${0.0}"
+        DeleteRegKey HKLM "SOFTWARE\Allow Multiplayer ${0.0}"
+        DeleteRegKey HKCU "SOFTWARE\Allow Multiplayer ${0.0}"
         DeleteRegKey HKLM "SOFTWARE\Allow Multiplayer All\${0.0}"
         ; Delete "SOFTWARE\Allow Multiplayer All" if "Common" is the only one left.
         ${RemoveRegistryGroupWithSingleKey} HKLM "SOFTWARE\Allow Multiplayer All" "Common"
@@ -1189,14 +1189,14 @@ Section Uninstall
         ${GameExplorer_RemoveGame} ${GUID}
 
         ; Delete client shortcuts
-        Delete "$SMPROGRAMS\\MTA San Andreas ${0.0}\MTA San Andreas.lnk"
-        Delete "$SMPROGRAMS\\MTA San Andreas ${0.0}\Uninstall MTA San Andreas.lnk"
-        Delete "$DESKTOP\MTA San Andreas ${0.0}.lnk"
+        Delete "$SMPROGRAMS\Allow Multiplayer\Allow Multiplayer.lnk"
+        Delete "$SMPROGRAMS\Allow Multiplayer\Desinstalar Allow Multiplayer.lnk"
+        Delete "$DESKTOP\Allow Multiplayer.lnk"
 
         ; Delete server shortcuts
-        Delete "$SMPROGRAMS\\MTA San Andreas ${0.0}\MTA Server.lnk"
-        Delete "$SMPROGRAMS\\MTA San Andreas ${0.0}\Uninstall MTA San Andreas Server.lnk"
-        RmDir /r "$SMPROGRAMS\\MTA San Andreas ${0.0}"
+        Delete "$SMPROGRAMS\Allow Multiplayer\Allow Multiplayer Server.lnk"
+        
+        RmDir /r "$SMPROGRAMS\Allow Multiplayer"
 
         RmDir "$INSTDIR" ; fix for #3898
 
@@ -2167,7 +2167,7 @@ Function CustomDirectoryPageDirRequestChange
 FunctionEnd
 
 Function CustomDirectoryPageSetDefaultButtonClick
-    StrCpy $INSTDIR "$PROGRAMFILES\Allow Multiplayer ${0.0}"
+    StrCpy $INSTDIR "$PROGRAMFILES\Allow Multiplayer"
     ${NSD_SetText} $DirRequest $INSTDIR
     Call CustomDirectoryPageSetUpgradeMessage
 FunctionEnd
@@ -2663,7 +2663,7 @@ Function MTACreateShortсut
 		0 \
 		SW_SHOWNORMAL \
 		"" \
-		"Play Multi Theft Auto: San Andreas"
+		"Jugar Allow Multiplayer"
 	${If} ${Errors}
 		${LogText} "Error creating shortcut for EXE $2"
 	${EndIf}
@@ -2689,16 +2689,16 @@ FunctionEnd
 Function MTAInitFileNamesAndPaths
 	# Shortcuts names
 	StrCpy $ClientShortcutName "Allow Multiplayer"
-	StrCpy $ServerShortcutName "MTA Server"
-	StrCpy $UninstallShortcutName "Uninstall MTA San Andreas"
+	StrCpy $ServerShortcutName "Allow Multiplayer Server"
+	StrCpy $UninstallShortcutName "Desinstalar Allow Multiplayer"
 	# Shostcuts paths
-	StrCpy $StartMenuMTAFolderPath "$SMPROGRAMS\MTA San Andreas ${0.0}"
+	StrCpy $StartMenuMTAFolderPath "$SMPROGRAMS\Allow Multiplayer"
 	StrCpy $StartMenuClientShortcutPath "$StartMenuMTAFolderPath\$ClientShortcutName.lnk"
 	StrCpy $StartMenuServerShortcutPath "$StartMenuMTAFolderPath\$ServerShortcutName.lnk"
 	StrCpy $StartMenuUninstallShortcutPath "$StartMenuMTAFolderPath\$UninstallShortcutName.lnk"
 	# Shortcut names for desktop and start menu are different and can't be safely unified.
 	# Obvious fix is to roll 1 update where all shortcuts will be deleted and replaced with a unified names.
-	StrCpy $DesktopClientShortcutPath "$DESKTOP\$ClientShortcutName ${0.0}.lnk"
+	StrCpy $DesktopClientShortcutPath "$DESKTOP\$ClientShortcutName.lnk"
 	# Exe names
 	StrCpy $ClientExeName "Allow Multiplayer.exe"
 	StrCpy $ServerExeName "MTA Server64.exe"
