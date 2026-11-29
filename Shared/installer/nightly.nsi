@@ -520,7 +520,7 @@ SectionEnd
 Section "$(INST_DIRECTX)" SEC_DIRECTX
     SectionIn 1 2
     SetOutPath "$TEMP"
-    File "${FILES_ROOT}\redist\dxwebsetup.exe"
+    File /nonfatal "${FILES_ROOT}\redist\dxwebsetup.exe"
     DetailPrint "Running DirectX Setup..."
     ExecWait '"$TEMP\dxwebsetup.exe" /Q'
     DetailPrint "Finished DirectX Setup"
@@ -665,58 +665,58 @@ SectionGroup /e "$(INST_SEC_CLIENT)" SECGCLIENT
         AccessControl::GrantOnRegKey HKLM "SOFTWARE\Allow Multiplayer All" "($PermissionsGroup)" "FullAccess"
 
         SetOutPath "$INSTDIR\MTA"
-        File "${FILES_ROOT}\mta\cgui.dll"
-        File "${FILES_ROOT}\mta\core.dll"
-        File "${FILES_ROOT}\mta\xmll.dll"
-        File "${FILES_ROOT}\mta\game_sa.dll"
-        File "${FILES_ROOT}\mta\multiplayer_sa.dll"
-        File "${FILES_ROOT}\mta\netc.dll"
-        File "${FILES_ROOT}\mta\loader.dll"
-        File "${FILES_ROOT}\mta\mtasa.dll"
-        File "${FILES_ROOT}\mta\pthread.dll"
-        File "${FILES_ROOT}\mta\cefweb.dll"
-        File "${FILES_ROOT}\mta\libwow64.dll"
-        File "${FILES_ROOT}\mta\wow64_helper.exe"
+        File /nonfatal "${FILES_ROOT}\mta\cgui.dll"
+        File /nonfatal "${FILES_ROOT}\mta\core.dll"
+        File /nonfatal "${FILES_ROOT}\mta\xmll.dll"
+        File /nonfatal "${FILES_ROOT}\mta\game_sa.dll"
+        File /nonfatal "${FILES_ROOT}\mta\multiplayer_sa.dll"
+        File /nonfatal "${FILES_ROOT}\mta\netc.dll"
+        File /nonfatal "${FILES_ROOT}\mta\loader.dll"
+        File /nonfatal "${FILES_ROOT}\mta\mtasa.dll"
+        File /nonfatal "${FILES_ROOT}\mta\pthread.dll"
+        File /nonfatal "${FILES_ROOT}\mta\cefweb.dll"
+        File /nonfatal "${FILES_ROOT}\mta\libwow64.dll"
+        File /nonfatal "${FILES_ROOT}\mta\wow64_helper.exe"
 
-        File "${FILES_ROOT}\mta\bass.dll"
-        File "${FILES_ROOT}\mta\bass_aac.dll"
-        File "${FILES_ROOT}\mta\bass_ac3.dll"
-        File "${FILES_ROOT}\mta\bass_fx.dll"
-        File "${FILES_ROOT}\mta\bassflac.dll"
-        File "${FILES_ROOT}\mta\bassmidi.dll"
-        File "${FILES_ROOT}\mta\bassmix.dll"
-        File "${FILES_ROOT}\mta\bassopus.dll"
-        File "${FILES_ROOT}\mta\basswebm.dll"
-        File "${FILES_ROOT}\mta\basswma.dll"
-        File "${FILES_ROOT}\mta\tags.dll"
+        File /nonfatal "${FILES_ROOT}\mta\bass.dll"
+        File /nonfatal "${FILES_ROOT}\mta\bass_aac.dll"
+        File /nonfatal "${FILES_ROOT}\mta\bass_ac3.dll"
+        File /nonfatal "${FILES_ROOT}\mta\bass_fx.dll"
+        File /nonfatal "${FILES_ROOT}\mta\bassflac.dll"
+        File /nonfatal "${FILES_ROOT}\mta\bassmidi.dll"
+        File /nonfatal "${FILES_ROOT}\mta\bassmix.dll"
+        File /nonfatal "${FILES_ROOT}\mta\bassopus.dll"
+        File /nonfatal "${FILES_ROOT}\mta\basswebm.dll"
+        File /nonfatal "${FILES_ROOT}\mta\basswma.dll"
+        File /nonfatal "${FILES_ROOT}\mta\tags.dll"
 
         SetOutPath "$INSTDIR\MTA"
-        File "${FILES_ROOT}\mta\chrome_elf.dll"
-        File "${FILES_ROOT}\mta\libcef.dll"
-        File "${FILES_ROOT}\mta\icudtl.dat"
-        File "${FILES_ROOT}\mta\libEGL.dll"
-        File "${FILES_ROOT}\mta\libGLESv2.dll"
-        File "${FILES_ROOT}\mta\vk_swiftshader.dll"
-        File "${FILES_ROOT}\mta\vulkan-1.dll"
-        File "${FILES_ROOT}\mta\v8_context_snapshot.bin"
+        File /nonfatal "${FILES_ROOT}\mta\chrome_elf.dll"
+        File /nonfatal "${FILES_ROOT}\mta\libcef.dll"
+        File /nonfatal "${FILES_ROOT}\mta\icudtl.dat"
+        File /nonfatal "${FILES_ROOT}\mta\libEGL.dll"
+        File /nonfatal "${FILES_ROOT}\mta\libGLESv2.dll"
+        File /nonfatal "${FILES_ROOT}\mta\vk_swiftshader.dll"
+        File /nonfatal "${FILES_ROOT}\mta\vulkan-1.dll"
+        File /nonfatal "${FILES_ROOT}\mta\v8_context_snapshot.bin"
 
-        File "${FILES_ROOT}\mta\XInput9_1_0_mta.dll"
-        File "${FILES_ROOT}\mta\xinput1_3_mta.dll"
-        File "${FILES_ROOT}\mta\d3dcompiler_43.dll"
+        File /nonfatal "${FILES_ROOT}\mta\XInput9_1_0_mta.dll"
+        File /nonfatal "${FILES_ROOT}\mta\xinput1_3_mta.dll"
+        File /nonfatal "${FILES_ROOT}\mta\d3dcompiler_43.dll"
         !ifdef MTA_MAETRO
-            File /oname=d3dcompiler_47.dll "${FILES_ROOT}\mta\d3dcompiler_47.maetro.dll"
-            File "${FILES_ROOT}\maetro32.dll"
-            File "${FILES_ROOT}\mta\maetro64.dll"
+            File /nonfatal /oname=d3dcompiler_47.dll "${FILES_ROOT}\mta\d3dcompiler_47.maetro.dll"
+            File /nonfatal "${FILES_ROOT}\maetro32.dll"
+            File /nonfatal "${FILES_ROOT}\mta\maetro64.dll"
         !else
-            File "${FILES_ROOT}\mta\d3dcompiler_47.dll"
+            File /nonfatal "${FILES_ROOT}\mta\d3dcompiler_47.dll"
         !endif
 
         SetOutPath "$INSTDIR\MTA\CEF"
-        File "${FILES_ROOT}\mta\CEF\CEFLauncher.exe"
-        File "${FILES_ROOT}\mta\CEF\CEFLauncher_DLL.dll"
+        File /nonfatal "${FILES_ROOT}\mta\CEF\CEFLauncher.exe"
+        File /nonfatal "${FILES_ROOT}\mta\CEF\CEFLauncher_DLL.dll"
 
         !ifdef MTA_MAETRO
-            File "${FILES_ROOT}\maetro32.dll"
+            File /nonfatal "${FILES_ROOT}\maetro32.dll"
         !endif
 
 
@@ -724,9 +724,9 @@ SectionGroup /e "$(INST_SEC_CLIENT)" SECGCLIENT
 	# Not currently using \mta\cef\ due to https://github.com/chromiumembedded/cef/issues/3749#issuecomment-2278568964 (it's already crashing and likely won't remain supported)
         SetOutPath "$INSTDIR\MTA"
 
-        File "${FILES_ROOT}\mta\chrome_100_percent.pak"
-        File "${FILES_ROOT}\mta\chrome_200_percent.pak"
-        File "${FILES_ROOT}\mta\resources.pak"
+        File /nonfatal "${FILES_ROOT}\mta\chrome_100_percent.pak"
+        File /nonfatal "${FILES_ROOT}\mta\chrome_200_percent.pak"
+        File /nonfatal "${FILES_ROOT}\mta\resources.pak"
 
 	# Clarification for the below 4 deprecated files: https://bitbucket.org/chromiumembedded/cef/commits/8424f166ccef
         #File "${FILES_ROOT}\mta\CEF\cef.pak"
@@ -738,7 +738,7 @@ SectionGroup /e "$(INST_SEC_CLIENT)" SECGCLIENT
         #File "${FILES_ROOT}\mta\CEF\cef_extensions.pak"
 
         SetOutPath "$INSTDIR\MTA\CEF\locales"
-        File "${FILES_ROOT}\mta\CEF\locales\en-US.pak"
+        File /nonfatal "${FILES_ROOT}\mta\CEF\locales\en-US.pak"
 
 
         ${If} "$(LANGUAGE_CODE)" != ""
@@ -749,97 +749,97 @@ SectionGroup /e "$(INST_SEC_CLIENT)" SECGCLIENT
         !ifndef LIGHTBUILD
 
             SetOutPath "$INSTDIR\MTA"
-            File "${FILES_ROOT}\mta\d3dx9_42.dll"
-            File "${FILES_ROOT}\mta\D3DCompiler_42.dll"
-            File "${FILES_ROOT}\mta\sa.dat"
-            File "${FILES_ROOT}\mta\XInput9_1_0_mta.dll"
-            File "${FILES_ROOT}\mta\xinput1_3_mta.dll"
+            File /nonfatal "${FILES_ROOT}\mta\d3dx9_42.dll"
+            File /nonfatal "${FILES_ROOT}\mta\D3DCompiler_42.dll"
+            File /nonfatal "${FILES_ROOT}\mta\sa.dat"
+            File /nonfatal "${FILES_ROOT}\mta\XInput9_1_0_mta.dll"
+            File /nonfatal "${FILES_ROOT}\mta\xinput1_3_mta.dll"
 
-            File "${FILES_ROOT}\mta\d3dcompiler_43.dll"
+            File /nonfatal "${FILES_ROOT}\mta\d3dcompiler_43.dll"
             !ifdef MTA_MAETRO
-                File /oname=d3dcompiler_47.dll "${FILES_ROOT}\mta\d3dcompiler_47.maetro.dll"
+                File /nonfatal /oname=d3dcompiler_47.dll "${FILES_ROOT}\mta\d3dcompiler_47.maetro.dll"
             !else
-                File "${FILES_ROOT}\mta\d3dcompiler_47.dll"
+                File /nonfatal "${FILES_ROOT}\mta\d3dcompiler_47.dll"
             !endif
 
             SetOutPath "$INSTDIR\MTA\data"
-            File "${FILES_ROOT}\mta\data\gta_sa_diff.dat"
+            File /nonfatal "${FILES_ROOT}\mta\data\gta_sa_diff.dat"
 
             SetOutPath "$INSTDIR\MTA\config"
-            File "${FILES_ROOT}\mta\config\chatboxpresets.xml"
+            File /nonfatal "${FILES_ROOT}\mta\config\chatboxpresets.xml"
 
             SetOutPath "$INSTDIR\skins\Classic"
-            File "${FILES_ROOT}\skins\Classic\CGUI.is.xml"
-            File "${FILES_ROOT}\skins\Classic\CGUI.lnf.xml"
-            File "${FILES_ROOT}\skins\Classic\CGUI.png"
-            File "${FILES_ROOT}\skins\Classic\CGUI.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Classic\CGUI.is.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Classic\CGUI.lnf.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Classic\CGUI.png"
+            File /nonfatal "${FILES_ROOT}\skins\Classic\CGUI.xml"
 
             SetOutPath "$INSTDIR\skins\Default"
-            File "${FILES_ROOT}\skins\Default\CGUI.is.xml"
-            File "${FILES_ROOT}\skins\Default\CGUI.lnf.xml"
-            File "${FILES_ROOT}\skins\Default\CGUI.png"
-            File "${FILES_ROOT}\skins\Default\CGUI.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Default\CGUI.is.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Default\CGUI.lnf.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Default\CGUI.png"
+            File /nonfatal "${FILES_ROOT}\skins\Default\CGUI.xml"
 
             SetOutPath "$INSTDIR\skins\Lighter black"
-            File "${FILES_ROOT}\skins\Lighter black\CGUI.is.xml"
-            File "${FILES_ROOT}\skins\Lighter black\CGUI.lnf.xml"
-            File "${FILES_ROOT}\skins\Lighter black\CGUI.png"
-            File "${FILES_ROOT}\skins\Lighter black\CGUI.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Lighter black\CGUI.is.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Lighter black\CGUI.lnf.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Lighter black\CGUI.png"
+            File /nonfatal "${FILES_ROOT}\skins\Lighter black\CGUI.xml"
 
             SetOutPath "$INSTDIR\skins\Default 2023"
-            File "${FILES_ROOT}\skins\Default 2023\CGUI.is.xml"
-            File "${FILES_ROOT}\skins\Default 2023\CGUI.lnf.xml"
-            File "${FILES_ROOT}\skins\Default 2023\CGUI.png"
-            File "${FILES_ROOT}\skins\Default 2023\CGUI.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Default 2023\CGUI.is.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Default 2023\CGUI.lnf.xml"
+            File /nonfatal "${FILES_ROOT}\skins\Default 2023\CGUI.png"
+            File /nonfatal "${FILES_ROOT}\skins\Default 2023\CGUI.xml"
 
             SetOutPath "$INSTDIR\skins\GWEN Blue"
-            File "${FILES_ROOT}\skins\GWEN Blue\CGUI.is.xml"
-            File "${FILES_ROOT}\skins\GWEN Blue\CGUI.lnf.xml"
-            File "${FILES_ROOT}\skins\GWEN Blue\CGUI.png"
-            File "${FILES_ROOT}\skins\GWEN Blue\CGUI.xml"
+            File /nonfatal "${FILES_ROOT}\skins\GWEN Blue\CGUI.is.xml"
+            File /nonfatal "${FILES_ROOT}\skins\GWEN Blue\CGUI.lnf.xml"
+            File /nonfatal "${FILES_ROOT}\skins\GWEN Blue\CGUI.png"
+            File /nonfatal "${FILES_ROOT}\skins\GWEN Blue\CGUI.xml"
 
             SetOutPath "$INSTDIR\skins\GWEN Orange"
-            File "${FILES_ROOT}\skins\GWEN Orange\CGUI.is.xml"
-            File "${FILES_ROOT}\skins\GWEN Orange\CGUI.lnf.xml"
-            File "${FILES_ROOT}\skins\GWEN Orange\CGUI.png"
-            File "${FILES_ROOT}\skins\GWEN Orange\CGUI.xml"
+            File /nonfatal "${FILES_ROOT}\skins\GWEN Orange\CGUI.is.xml"
+            File /nonfatal "${FILES_ROOT}\skins\GWEN Orange\CGUI.lnf.xml"
+            File /nonfatal "${FILES_ROOT}\skins\GWEN Orange\CGUI.png"
+            File /nonfatal "${FILES_ROOT}\skins\GWEN Orange\CGUI.xml"
 
             SetOutPath "$INSTDIR\MTA\cgui"
-            File "${FILES_ROOT}\mta\cgui\Falagard.xsd"
-            File "${FILES_ROOT}\mta\cgui\Font.xsd"
-            File "${FILES_ROOT}\mta\cgui\GUIScheme.xsd"
-            File "${FILES_ROOT}\mta\cgui\Imageset.xsd"
-            File "${FILES_ROOT}\mta\cgui\pricedown.ttf"
-            File "${FILES_ROOT}\mta\cgui\sabankgothic.ttf"
-            File "${FILES_ROOT}\mta\cgui\sagothic.ttf"
-            File "${FILES_ROOT}\mta\cgui\saheader.ttf"
-            File "${FILES_ROOT}\mta\cgui\sans.ttf"
-            File "${FILES_ROOT}\mta\cgui\unifont.ttf"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\Falagard.xsd"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\Font.xsd"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\GUIScheme.xsd"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\Imageset.xsd"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\pricedown.ttf"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\sabankgothic.ttf"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\sagothic.ttf"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\saheader.ttf"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\sans.ttf"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\unifont.ttf"
 
             SetOutPath "$INSTDIR\MTA\cgui\images"
             File /nonfatal "${FILES_ROOT}\mta\cgui\images\*.png"
             File /nonfatal "${FILES_ROOT}\mta\cgui\images\*.jpg"
 
             SetOutPath "$INSTDIR\MTA\cgui\images\radarset"
-            File "${FILES_ROOT}\mta\cgui\images\radarset\*.png"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\images\radarset\*.png"
 
             SetOutPath "$INSTDIR\MTA\cgui\images\transferset"
-            File "${FILES_ROOT}\mta\cgui\images\transferset\*.png"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\images\transferset\*.png"
 
             SetOutPath "$INSTDIR\MTA\cgui\images\serverbrowser"
-            File "${FILES_ROOT}\mta\cgui\images\serverbrowser\*.png"
+            File /nonfatal "${FILES_ROOT}\mta\cgui\images\serverbrowser\*.png"
 
         !endif
 
         SetOutPath "$INSTDIR\MTA\locale\"
-        File /r "${FILES_ROOT}\mta\locale\*.png"
-        File /r "${FILES_ROOT}\mta\locale\*.pot"
+        File /nonfatal /r "${FILES_ROOT}\mta\locale\*.png"
+        File /nonfatal /r "${FILES_ROOT}\mta\locale\*.pot"
 
         SetOutPath "$INSTDIR"
-        File "${FILES_ROOT}\Allow Multiplayer.exe"
+        File /nonfatal "${FILES_ROOT}\Allow Multiplayer.exe"
 
         !ifdef MTA_MAETRO
-            File "${FILES_ROOT}\maetro32.dll"
+            File /nonfatal "${FILES_ROOT}\maetro32.dll"
         !endif
 
         # Ensure exe file can be updated without admin
@@ -862,8 +862,8 @@ SectionGroup /e "$(INST_SEC_CLIENT)" SECGCLIENT
         ${LogText} "+Section begin - CLIENT GAME"
         SectionIn 1 RO
         SetOutPath "$INSTDIR\mods\deathmatch"
-        File "${FILES_ROOT}\mods\deathmatch\client.dll"
-        File "${FILES_ROOT}\mods\deathmatch\pcre2.dll"
+        File /nonfatal "${FILES_ROOT}\mods\deathmatch\client.dll"
+        File /nonfatal "${FILES_ROOT}\mods\deathmatch\pcre2.dll"
         SetOutPath "$INSTDIR\mods\deathmatch\resources"
         ${LogText} "-Section end - CLIENT GAME"
     SectionEnd
@@ -876,14 +876,14 @@ SectionGroup /e "$(INST_SEC_SERVER)" SECGSERVER
 
         SetOutPath "$INSTDIR\server"
         SetOverwrite on
-        File "${SERVER_FILES_ROOT}\MTA Server64.exe"
+        File /nonfatal "${SERVER_FILES_ROOT}\MTA Server64.exe"
 
         ; x64 server binaries
         SetOutPath "$INSTDIR\server\x64"
-        File "${SERVER_FILES_ROOT}\x64\core.dll"
-        File "${SERVER_FILES_ROOT}\x64\net.dll"
-        File "${SERVER_FILES_ROOT}\x64\xmll.dll"
-        File "${SERVER_FILES_ROOT}\x64\pthread.dll"
+        File /nonfatal "${SERVER_FILES_ROOT}\x64\core.dll"
+        File /nonfatal "${SERVER_FILES_ROOT}\x64\net.dll"
+        File /nonfatal "${SERVER_FILES_ROOT}\x64\xmll.dll"
+        File /nonfatal "${SERVER_FILES_ROOT}\x64\pthread.dll"
         ${LogText} "-Section end - SERVER CORE"
     SectionEnd
 
@@ -893,18 +893,18 @@ SectionGroup /e "$(INST_SEC_SERVER)" SECGSERVER
         SetOutPath "$INSTDIR\server\mods\deathmatch"
 
         SetOverwrite on
-        File "${SERVER_FILES_ROOT}\mods\deathmatch\mtaserver.conf.template"
+        File /nonfatal "${SERVER_FILES_ROOT}\mods\deathmatch\mtaserver.conf.template"
 
         ; x64 server game module binaries
         SetOutPath "$INSTDIR\server\x64"
-        File "${SERVER_FILES_ROOT}\x64\deathmatch.dll"
-        File "${SERVER_FILES_ROOT}\x64\lua5.1.dll"
-        File "${SERVER_FILES_ROOT}\x64\pcre2.dll"
-        File "${SERVER_FILES_ROOT}\x64\dbconmy.dll"
+        File /nonfatal "${SERVER_FILES_ROOT}\x64\deathmatch.dll"
+        File /nonfatal "${SERVER_FILES_ROOT}\x64\lua5.1.dll"
+        File /nonfatal "${SERVER_FILES_ROOT}\x64\pcre2.dll"
+        File /nonfatal "${SERVER_FILES_ROOT}\x64\dbconmy.dll"
         !ifndef LIGHTBUILD
-            File "${SERVER_FILES_ROOT}\x64\libmysql.dll"
-            File "${SERVER_FILES_ROOT}\x64\libcrypto-3-x64.dll"
-            File "${SERVER_FILES_ROOT}\x64\libssl-3-x64.dll"
+            File /nonfatal "${SERVER_FILES_ROOT}\x64\libmysql.dll"
+            File /nonfatal "${SERVER_FILES_ROOT}\x64\libcrypto-3-x64.dll"
+            File /nonfatal "${SERVER_FILES_ROOT}\x64\libssl-3-x64.dll"
         !endif
 
         ; Config files are architecture-independent, install under server\mods\deathmatch
@@ -915,16 +915,16 @@ SectionGroup /e "$(INST_SEC_SERVER)" SECGSERVER
         !insertmacro FileIfMD5 "${SERVER_FILES_ROOT}\mods\deathmatch\editor_acl.xml" "706869E53F508919F987A2F7F2653AD2"
 
         SetOverwrite off
-        File "${SERVER_FILES_ROOT}\mods\deathmatch\acl.xml"
-        File "${SERVER_FILES_ROOT}\mods\deathmatch\editor_acl.xml"
-        File "${SERVER_FILES_ROOT}\mods\deathmatch\banlist.xml"
-        File "${SERVER_FILES_ROOT}\mods\deathmatch\mtaserver.conf"
-        File "${SERVER_FILES_ROOT}\mods\deathmatch\local.conf"
-        File "${SERVER_FILES_ROOT}\mods\deathmatch\editor.conf"
-        File "${SERVER_FILES_ROOT}\mods\deathmatch\vehiclecolors.conf"
+        File /nonfatal "${SERVER_FILES_ROOT}\mods\deathmatch\acl.xml"
+        File /nonfatal "${SERVER_FILES_ROOT}\mods\deathmatch\editor_acl.xml"
+        File /nonfatal "${SERVER_FILES_ROOT}\mods\deathmatch\banlist.xml"
+        File /nonfatal "${SERVER_FILES_ROOT}\mods\deathmatch\mtaserver.conf"
+        File /nonfatal "${SERVER_FILES_ROOT}\mods\deathmatch\local.conf"
+        File /nonfatal "${SERVER_FILES_ROOT}\mods\deathmatch\editor.conf"
+        File /nonfatal "${SERVER_FILES_ROOT}\mods\deathmatch\vehiclecolors.conf"
 
         !ifndef LIGHTBUILD
-            File "${SERVER_FILES_ROOT}\mods\deathmatch\local.conf"
+            File /nonfatal "${SERVER_FILES_ROOT}\mods\deathmatch\local.conf"
 
             SetOutPath "$INSTDIR\server\mods\deathmatch\resources"
             SetOutPath "$INSTDIR\server\mods\deathmatch\resource-cache"
@@ -938,22 +938,22 @@ SectionGroup /e "$(INST_SEC_SERVER)" SECGSERVER
             ${LogText} "+Section begin - SERVER CORE_RESOURCES"
             SectionIn 1 2 ; RO section is now optional
             SetOutPath "$INSTDIR\server\mods\deathmatch\resources\"
-            File "${SERVER_FILES_ROOT}\mods\deathmatch\resources\Directory layout readme.txt"
+            File /nonfatal "${SERVER_FILES_ROOT}\mods\deathmatch\resources\Directory layout readme.txt"
 
             SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[admin]"
             SetOverwrite ifnewer
-            File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[admin]\admin.zip"
-            File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[admin]\runcode.zip"
-            File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[admin]\acpanel.zip"
-            File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[admin]\ipb.zip"
+            File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[admin]\admin.zip"
+            File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[admin]\runcode.zip"
+            File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[admin]\acpanel.zip"
+            File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[admin]\ipb.zip"
             SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gamemodes]\[play]"
-            File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[play]\*.zip"
+            File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[play]\*.zip"
             SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gameplay]"
-            File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gameplay]\*.zip"
+            File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gameplay]\*.zip"
             SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[managers]"
-            File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[managers]\*.zip"
+            File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[managers]\*.zip"
             SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[web]"
-            File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[web]\*.zip"
+            File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[web]\*.zip"
             ${LogText} "-Section end - SERVER CORE_RESOURCES"
         SectionEnd
     !endif
@@ -964,61 +964,61 @@ SectionGroup /e "$(INST_SEC_SERVER)" SECGSERVER
             SectionIn 1 2
                 SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gamemodes]\[assault]"
                 SetOverwrite ifnewer
-                File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[assault]\*.zip"
+                File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[assault]\*.zip"
             SectionEnd
             Section "Briefcase Race Gamemode"
             SectionIn 1 2
                 SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gamemodes]\[briefcaserace]"
                 SetOverwrite ifnewer
-                File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[briefcaserace]\*.zip"
+                File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[briefcaserace]\*.zip"
             SectionEnd
             Section "Capture the Flag Gamemode"
             SectionIn 1 2
                 SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gamemodes]\[ctf]"
                 SetOverwrite ifnewer
-                File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[ctf]\*.zip"
+                File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[ctf]\*.zip"
             SectionEnd
             Section "Capture the Vehicle Gamemode"
             SectionIn 1 2
                 SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gamemodes]\[ctv]"
                 SetOverwrite ifnewer
-                File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[ctv]\*.zip"
+                File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[ctv]\*.zip"
             SectionEnd
             Section "Deathmatch Gamemode"
             SectionIn 1 2
                 SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gamemodes]\[deathmatch]"
                 SetOverwrite ifnewer
-                File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[deathmatch]\*.zip"
+                File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[deathmatch]\*.zip"
             SectionEnd
             Section "Fallout Gamemode"
             SectionIn 1 2
                 SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gamemodes]\[fallout]"
                 SetOverwrite ifnewer
-                File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[fallout]\*.zip"
+                File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[fallout]\*.zip"
             SectionEnd
             Section "Hay Gamemode"
             SectionIn 1 2
                 SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gamemodes]\[hay]"
                 SetOverwrite ifnewer
-                File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[hay]\*.zip"
+                File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[hay]\*.zip"
             SectionEnd
             Section "Race Gamemode"
             SectionIn 1 2
                 SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gamemodes]\[race]"
                 SetOverwrite ifnewer
-                File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[race]\*.zip"
+                File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[race]\*.zip"
             SectionEnd
             Section "Stealth Gamemode"
             SectionIn 1 2
                 SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gamemodes]\[stealth]"
                 SetOverwrite ifnewer
-                File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[stealth]\*.zip"
+                File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[stealth]\*.zip"
             SectionEnd
             Section "Team Deathmatch Arena Gamemode"
             SectionIn 1 2
                 SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[gamemodes]\[tdm]"
                 SetOverwrite ifnewer
-                File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[tdm]\*.zip"
+                File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[gamemodes]\[tdm]\*.zip"
             SectionEnd
         SectionGroupEnd
     !endif
@@ -1028,7 +1028,7 @@ SectionGroup /e "$(INST_SEC_SERVER)" SECGSERVER
             SectionIn 1 2
             SetOutPath "$INSTDIR\server\mods\deathmatch\resources\[editor]"
             SetOverwrite ifnewer
-            File /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[editor]\*.zip"
+            File /nonfatal /r "${SERVER_FILES_ROOT}\mods\deathmatch\resources\[editor]\*.zip"
         SectionEnd
     !endif
 
