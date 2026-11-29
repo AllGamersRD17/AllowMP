@@ -1,0 +1,4 @@
+# Lista de servidores de Allow Multiplayer
+# Un servidor por linea:  IP:PUERTO
+# Ejemplo:  123.45.67.89:22003
+# Al guardar este archivo en GitHub, la lista del juego se actualiza sola.

@@ -466,10 +466,10 @@ Function .onInstSuccess
 
     ${If} $RegisterProtocol == 1
         ; Add the protocol handler
-        WriteRegStr HKCR "mtasa" "" "URL:MTA San Andreas Protocol"
-        WriteRegStr HKCR "mtasa" "URL Protocol" ""
-        WriteRegStr HKCR "mtasa\DefaultIcon" "" "$INSTDIR\Allow Multiplayer.exe"
-        WriteRegStr HKCR "mtasa\shell\open\command" "" '"$INSTDIR\Allow Multiplayer.exe"%1'
+        WriteRegStr HKCR "allowmp" "" "URL:Allow Multiplayer Protocol"
+        WriteRegStr HKCR "allowmp" "URL Protocol" ""
+        WriteRegStr HKCR "allowmp\DefaultIcon" "" "$INSTDIR\Allow Multiplayer.exe"
+        WriteRegStr HKCR "allowmp\shell\open\command" "" '"$INSTDIR\Allow Multiplayer.exe"%1'
     ${EndIf}
 
     ;UAC::Unload ;Must call unload!
@@ -1172,7 +1172,7 @@ Section Uninstall
 
         ReadRegStr $0 HKLM "Software\Classes\mtasa\DefaultIcon" ""
         ${If} $0 == "$INSTDIR\Allow Multiplayer.exe"
-            DeleteRegKey HKCR "mtasa"
+            DeleteRegKey HKCR "allowmp"
         ${EndIf}
 
         # Remove 'MaxLoaderThreads' DWORD value for gta_sa.exe.

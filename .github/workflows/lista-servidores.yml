@@ -1,0 +1,25 @@
+name: Lista de servidores
+
+on:
+  push:
+    paths:
+      - servicios/servidores.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Generar servers.bin
+        run: python3 -I utils/allowmp/generar_lista.py
+      - name: Guardar lista
+        run: |
+          git config user.name "AllGamersRD"
+          git config user.email "AllGamersRD17@users.noreply.github.com"
+          git add servicios/servers.bin
+          git diff --cached --quiet || git commit -m "Actualizar lista de servidores"
+          git push

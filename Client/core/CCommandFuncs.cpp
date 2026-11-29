@@ -197,7 +197,7 @@ void CCommandFuncs::Connect(const char* szParameters)
     if (szParameters)
         STRNCPY(szBuffer, szParameters, NUMELMS(szBuffer));
 
-    if (!strncmp(szBuffer, "mtasa://", 8))
+    if (!strncmp(szBuffer, "mtasa://", 8) || !strncmp(szBuffer, "allowmp://", 10))
     {
         // Using a mtasa:// URI to connect
         SString strArguments = g_pCore->GetConnectCommandFromURI(szBuffer);

@@ -1150,7 +1150,7 @@ void HandleDuplicateLaunching()
 
                         WString wideArg = aCommandLineArgs[i];
                         if (wideArg.length() > 8 && wideArg.length() < 2048 &&  // Max MTA connect URI length
-                            WStringX(wideArg).BeginsWith(L"mtasa://"))
+                            (WStringX(wideArg).BeginsWith(L"mtasa://") || WStringX(wideArg).BeginsWith(L"allowmp://")))
                         {
                             SString strConnectInfo = ToUTF8(wideArg);
                             // Check for null bytes and validate content

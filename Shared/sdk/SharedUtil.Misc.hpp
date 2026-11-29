@@ -311,7 +311,7 @@ CDuplicateLineFilter<SReportLine> ms_ReportLineFilter;
 
     #define PRODUCT_REGISTRY_PATH   "Software\\Allow Multiplayer All"  // HKLM
     #define PRODUCT_COMMON_DATA_DIR "Allow Multiplayer All"            // C:\ProgramData
-    #define TROUBLE_URL1            "https://help.multitheftauto.com/sa/trouble/?v=_VERSION_&id=_ID_&tr=_TROUBLE_"
+    #define TROUBLE_URL1            "https://github.com/AllGamersRD17/AllowMP"
 
     //
     // Output a UTF8 encoded messagebox

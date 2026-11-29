@@ -7,7 +7,7 @@ jobs:
   windows:
     strategy:
       matrix:
-        platform: [win32]
+        platform: [win32, x64]
     name: windows-${{ matrix.platform }}
     runs-on: windows-2025-vs2026
     steps:
@@ -49,6 +49,33 @@ jobs:
         with:
           name: AllowMultiplayer-${{ matrix.platform }}
           path: InstallFiles/
+
+
+  installer:
+    name: instalador
+    needs: windows
+    runs-on: windows-2025-vs2026
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/download-artifact@v6
+        with:
+          name: AllowMultiplayer-win32
+          path: InstallFiles
+
+      - uses: actions/download-artifact@v6
+        with:
+          name: AllowMultiplayer-x64
+          path: InstallFiles-x64
+
+      - name: Agregar servidor de 64 bits
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force InstallFiles/server/x64 | Out-Null
+          if (Test-Path InstallFiles-x64/server/x64) { Copy-Item InstallFiles-x64/server/x64/* InstallFiles/server/x64 -Recurse -Force }
+          if (Test-Path "InstallFiles-x64/server/MTA Server64.exe") { Copy-Item "InstallFiles-x64/server/MTA Server64.exe" InstallFiles/server -Force }
+          foreach ($f in "libwow64.dll","wow64_helper.exe") { $p = Get-ChildItem InstallFiles-x64 -Recurse -Filter $f | Select-Object -First 1; if ($p) { Copy-Item $p.FullName InstallFiles/mta -Force } }
+          Get-ChildItem InstallFiles/server -Recurse -Include *.exe | ForEach-Object { $_.FullName }
 
       - name: Install NSIS
         run: choco install nsis -y --no-progress

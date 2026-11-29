@@ -1391,7 +1391,7 @@ void CCore::DoPostFramePulse()
 
             // Parse the command line
             // Does it begin with mtasa://?
-            if (m_szCommandLineArgs && strnicmp(m_szCommandLineArgs, "mtasa://", 8) == 0)
+            if (m_szCommandLineArgs && (strnicmp(m_szCommandLineArgs, "mtasa://", 8) == 0 || strnicmp(m_szCommandLineArgs, "allowmp://", 10) == 0))
             {
                 SString strArguments = GetConnectCommandFromURI(m_szCommandLineArgs);
                 // Run the connect command
@@ -1619,7 +1619,7 @@ void CCore::Quit(bool bInstantly)
 
 bool CCore::WasLaunchedWithConnectURI()
 {
-    if (m_szCommandLineArgs && strnicmp(m_szCommandLineArgs, "mtasa://", 8) == 0)
+    if (m_szCommandLineArgs && (strnicmp(m_szCommandLineArgs, "mtasa://", 8) == 0 || strnicmp(m_szCommandLineArgs, "allowmp://", 10) == 0))
         return true;
     return false;
 }
@@ -1747,6 +1747,14 @@ SString CCore::GetConnectCommandFromURI(const char* szURI)
 
 void CCore::GetConnectParametersFromURI(const char* szURI, std::string& strHost, unsigned short& usPort, std::string& strNick, std::string& strPassword)
 {
+    // Allow Multiplayer: allowmp:// se convierte a mtasa:// para el parser interno
+    SString strNormalizedURI;
+    if (strnicmp(szURI, "allowmp://", 10) == 0)
+    {
+        strNormalizedURI = SString("mtasa://") + (szURI + 10);
+        szURI = strNormalizedURI.c_str();
+    }
+
     // Grab the length of the string
     size_t sizeURI = strlen(szURI);
 

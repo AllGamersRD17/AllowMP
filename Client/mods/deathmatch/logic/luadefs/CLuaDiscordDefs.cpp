@@ -270,7 +270,7 @@ bool CLuaDiscordDefs::SetButtons(unsigned short int iIndex, std::string szName, 
     if (urlLength > 128)
         throw std::invalid_argument("Button URL length must be less than/equal to 128");
 
-    if (szUrl.find("https://") != 0 && szUrl.find("mtasa://") != 0)
+    if (szUrl.find("https://") != 0 && szUrl.find("mtasa://") != 0 && szUrl.find("allowmp://") != 0)
         throw std::invalid_argument("Button URL should include the https:// or mtasa:// link");
 
     auto discord = g_pCore->GetDiscord();

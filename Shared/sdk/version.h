@@ -42,6 +42,9 @@
  *******************************************************************************/
 
 // New version info
+// Allow Multiplayer: version visible para los jugadores
+#define ALLOWMP_VERSION_STRING "v0.1 BETA"
+
 #define MTASA_VERSION_MAJOR       1
 #define MTASA_VERSION_MINOR       7
 #define MTASA_VERSION_MAINTENANCE 0

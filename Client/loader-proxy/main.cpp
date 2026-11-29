@@ -613,7 +613,7 @@ int DisplayMessageBox(const std::wstring& message, const std::wstring& errorCode
     std::wstring extended = message;
     extended +=
         L"\n\nIf you are unable to resolve this issue on your own, "
-        L"please get in contact with our support on www.multitheftauto.com";
+        L"please get in contact with Allow Games support on github.com/AllGamersRD17/AllowMP";
     return MessageBoxW(nullptr, extended.c_str(), caption.c_str(), flags | MB_TOPMOST);
 }
 

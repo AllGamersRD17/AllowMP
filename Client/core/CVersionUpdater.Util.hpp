@@ -12,8 +12,9 @@
 class CVersionUpdater;
 
 // Update master info
-#define UPDATER_MASTER_URL1 "https://updatesa.multitheftauto.com/sa/master/?v=%VERSION%&id=%ID%"
-#define UPDATER_MASTER_URL2 "https://updatesa.mtasa.com/sa/master/?v=%VERSION%&id=%ID%"
+// Allow Multiplayer: configuracion propia (lista de servidores, actualizaciones)
+#define UPDATER_MASTER_URL1 "https://raw.githubusercontent.com/AllGamersRD17/AllowMP/main/servicios/master.xml?v=%VERSION%&id=%ID%"
+#define UPDATER_MASTER_URL2 "https://raw.githubusercontent.com/AllGamersRD17/AllowMP/main/servicios/master.xml"
 
 /*
 

@@ -1,0 +1,43 @@
+<masterroot>
+    <master>
+        <revision>2026-11-29-a</revision>
+        <serverlist>
+            <server>https://raw.githubusercontent.com/AllGamersRD17/AllowMP/main/servicios/master.xml</server>
+        </serverlist>
+        <interval>1d</interval>
+    </master>
+    <version>
+        <serverlist>
+            <server priority="3">https://raw.githubusercontent.com/AllGamersRD17/AllowMP/main/servicios/version.xml</server>
+        </serverlist>
+        <interval>12h</interval>
+    </version>
+    <report>
+        <serverlist>
+            <server>https://raw.githubusercontent.com/AllGamersRD17/AllowMP/main/servicios/vacio.txt</server>
+        </serverlist>
+        <interval>7d</interval>
+    </report>
+    <crashdump>
+        <serverlist>
+            <server priority="3">https://raw.githubusercontent.com/AllGamersRD17/AllowMP/main/servicios/vacio.txt</server>
+        </serverlist>
+        <interval>7d</interval>
+        <duplicates>0</duplicates>
+        <maxhistorylength>100</maxhistorylength>
+    </crashdump>
+    <trouble>
+        <serverlist>
+            <server>https://github.com/AllGamersRD17/AllowMP</server>
+        </serverlist>
+    </trouble>
+    <ase>
+        <serverlist>
+            <server>https://raw.githubusercontent.com/AllGamersRD17/AllowMP/main/servicios/servers.bin</server>
+        </serverlist>
+    </ase>
+    <news>
+        <oldestpost>2026-11-29</oldestpost>
+        <maxhistorylength>10</maxhistorylength>
+    </news>
+</masterroot>
