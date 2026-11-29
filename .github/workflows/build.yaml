@@ -6,6 +6,7 @@ on: [pull_request, push, workflow_dispatch]
 jobs:
   windows:
     strategy:
+      fail-fast: false
       matrix:
         platform: [win32, x64]
     name: windows-${{ matrix.platform }}

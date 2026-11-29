@@ -1748,10 +1748,11 @@ SString CCore::GetConnectCommandFromURI(const char* szURI)
 void CCore::GetConnectParametersFromURI(const char* szURI, std::string& strHost, unsigned short& usPort, std::string& strNick, std::string& strPassword)
 {
     // Allow Multiplayer: allowmp:// se convierte a mtasa:// para el parser interno
-    SString strNormalizedURI;
+    std::string strNormalizedURI;
     if (strnicmp(szURI, "allowmp://", 10) == 0)
     {
-        strNormalizedURI = SString("mtasa://") + (szURI + 10);
+        strNormalizedURI = "mtasa://";
+        strNormalizedURI += (szURI + 10);
         szURI = strNormalizedURI.c_str();
     }
 
