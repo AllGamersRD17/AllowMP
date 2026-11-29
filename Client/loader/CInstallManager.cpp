@@ -469,8 +469,8 @@ SString CInstallManager::_ChangeToAdmin()
         }
         CreateSingleInstanceMutex();
         ClearIsBlockingUserProcess();
-        MessageBoxUTF8(NULL, SString(_("MTA:SA could not complete the following task:\n\n  '%s'\n"), *m_strAdminReason),
-                       "Allow Multiplayer" + _E("CL01"), MB_OK | MB_ICONWARNING | MB_TOPMOST);
+        MessageBoxUTF8(NULL, SString(_("MTA:SA could not complete the following task:\n\n  '%s'\n"), *m_strAdminReason), "Allow Multiplayer" + _E("CL01"),
+                       MB_OK | MB_ICONWARNING | MB_TOPMOST);
     }
     return "fail";
 }
