@@ -188,9 +188,9 @@ Page custom CustomDirectoryPage CustomDirectoryPageLeave
     !define /date DATE_YEAR "%Y"
     !define VI_LEGAL_COPYRIGHT "(C) 2003 - ${DATE_YEAR} Multi Theft Auto"
     !ifndef LIGHTBUILD
-        !define VI_FILE_DESCRIPTION "Multi Theft Auto Full Installer"
+        !define VI_FILE_DESCRIPTION "Allow Multiplayer - Instalador"
     !else
-        !define VI_FILE_DESCRIPTION "Multi Theft Auto Nightly Installer"
+        !define VI_FILE_DESCRIPTION "Allow Multiplayer - Instalador"
     !endif
 !endif
 VIProductVersion "${VI_PRODUCT_VERSION}"

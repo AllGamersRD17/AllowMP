@@ -90,7 +90,6 @@ jobs:
           /DFILES_ROOT=..\..\InstallFiles
           /DSERVER_FILES_ROOT=..\..\InstallFiles\server
           /DFILES_MODULE_SDK=..\..\InstallFiles\development\publicsdk
-          /DLIGHTBUILD
           /DINSTALL_OUTPUT=..\..\AllowMultiplayer-Setup-v0.1-BETA.exe
           /DPRODUCT_VERSION=v0.1-BETA
           /DREVISION=${{ github.run_number }}
