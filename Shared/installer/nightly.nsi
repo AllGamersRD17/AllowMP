@@ -51,7 +51,7 @@ Var ServerExePath
 Var UninstallExePath
 
 ; Games explorer: With each new X.X, update this GUID and the file at MTA10\launch\NEU\Multi Theft Auto.gdf.xml
-!define GUID "{8A7FC5C7-0023-4CD7-B1D6-89073CFD838F}"
+!define GUID "{1FB85536-B538-4463-9AAC-60D2AD169E04}"
 
 !ifndef MAJOR_VER
     !define MAJOR_VER "1"
@@ -61,7 +61,7 @@ Var UninstallExePath
 !define 0.0 "${MAJOR_VER}.${MINOR_VER}"
 !define 0.0.0 "${MAJOR_VER}.${MINOR_VER}.${MAINT_VER}"
 
-!define APPLICATION_ID "Multi Theft Auto ${0.0}"
+!define APPLICATION_ID "Allow Multiplayer ${0.0}"
 
 ; ###########################################################################################################
 !ifndef FILES_ROOT
@@ -96,8 +96,8 @@ Var UninstallExePath
 !define PRODUCT_NAME_NO_VER "Allow Multiplayer"
 
 !define PRODUCT_PUBLISHER "Allow Games"
-!define PRODUCT_WEB_SITE "https://www.multitheftauto.com"
-!define PRODUCT_DIR_REGKEY "Software\Microsoft\Windows\CurrentVersion\App Paths\Multi Theft Auto ${0.0}.exe"
+!define PRODUCT_WEB_SITE "https://github.com/AllGamersRD17/AllowMP"
+!define PRODUCT_DIR_REGKEY "Software\Microsoft\Windows\CurrentVersion\App Paths\Allow Multiplayer ${0.0}.exe"
 !define PRODUCT_UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PRODUCT_NAME}"
 !define PRODUCT_UNINST_ROOT_KEY "HKLM"
 
@@ -295,13 +295,13 @@ Function .onInit
     ${EndIf}
 
     ${If} $Install_Dir == ""
-        strcpy $Install_Dir "$PROGRAMFILES\MTA San Andreas ${0.0}"
+        strcpy $Install_Dir "$PROGRAMFILES\Allow Multiplayer ${0.0}"
     ${EndIf}
     strcpy $INSTDIR $Install_Dir
     ${LogText} "Using install directory:'$INSTDIR'"
 
     ; Setup for install dir dialog
-    strcpy $DEFAULT_INSTDIR "$PROGRAMFILES\MTA San Andreas ${0.0}"
+    strcpy $DEFAULT_INSTDIR "$PROGRAMFILES\Allow Multiplayer ${0.0}"
     strcpy $LAST_INSTDIR $Install_Dir
     strcpy $CUSTOM_INSTDIR $DEFAULT_INSTDIR
     ${If} $DEFAULT_INSTDIR == $LAST_INSTDIR
@@ -2167,7 +2167,7 @@ Function CustomDirectoryPageDirRequestChange
 FunctionEnd
 
 Function CustomDirectoryPageSetDefaultButtonClick
-    StrCpy $INSTDIR "$PROGRAMFILES\MTA San Andreas ${0.0}"
+    StrCpy $INSTDIR "$PROGRAMFILES\Allow Multiplayer ${0.0}"
     ${NSD_SetText} $DirRequest $INSTDIR
     Call CustomDirectoryPageSetUpgradeMessage
 FunctionEnd

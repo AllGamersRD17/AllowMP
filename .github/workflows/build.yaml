@@ -50,6 +50,25 @@ jobs:
           name: AllowMultiplayer-${{ matrix.platform }}
           path: InstallFiles/
 
+      - name: Build installer
+        working-directory: Shared/installer
+        shell: cmd
+        run: >
+          makensis /V2
+          /DFILES_ROOT=..\..\InstallFiles
+          /DSERVER_FILES_ROOT=..\..\InstallFiles\server
+          /DFILES_MODULE_SDK=..\..\InstallFiles\development\publicsdk
+          /DLIGHTBUILD
+          /DINSTALL_OUTPUT=..\..\AllowMultiplayer-Setup-v0.1-BETA.exe
+          /DPRODUCT_VERSION=v0.1-BETA
+          /DREVISION=${{ github.run_number }}
+          nightly.nsi
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AllowMultiplayer-Setup-v0.1-BETA
+          path: AllowMultiplayer-Setup-v0.1-BETA.exe
+
   linux:
     strategy:
       matrix:
