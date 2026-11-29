@@ -50,11 +50,15 @@ jobs:
           name: AllowMultiplayer-${{ matrix.platform }}
           path: InstallFiles/
 
+      - name: Install NSIS
+        run: choco install nsis -y --no-progress
+        shell: cmd
+
       - name: Build installer
         working-directory: Shared/installer
         shell: cmd
         run: >
-          makensis /V2
+          "C:\Program Files (x86)\NSIS\makensis.exe" /V2
           /DFILES_ROOT=..\..\InstallFiles
           /DSERVER_FILES_ROOT=..\..\InstallFiles\server
           /DFILES_MODULE_SDK=..\..\InstallFiles\development\publicsdk
