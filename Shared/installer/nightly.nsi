@@ -73,10 +73,7 @@ Var UninstallExePath
     !define PRODUCT_VERSION "v${0.0.0}-unstable-00000-0-000"
     !define REVISION "0"
 !endif
-!ifndef LIGHTBUILD
-    !define INCLUDE_DEVELOPMENT
-    !define INCLUDE_EDITOR
-!endif
+; Allow Multiplayer: sin SDK de desarrollo ni editor de mapas por ahora
 !ifndef PRODUCT_VERSION
     !define PRODUCT_VERSION "v${0.0.0}"
 !endif
